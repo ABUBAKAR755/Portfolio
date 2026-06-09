@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:#070a10;color:#e8eef5;font-family:'Manrope',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  ::selection{background:rgba(78,245,203,.25);color:#fff}
+  a{text-decoration:none;color:inherit}
+  @keyframes blobFloat{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.12)}}
+  @keyframes blobFloat2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-50px,40px) scale(1.08)}}
+  @keyframes gridPan{0%{background-position:0 0}100%{background-position:0 60px}}
+  @keyframes ringSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+  @keyframes popIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+</style>
+</helmet>
+
+<div ref="{{ rootRef }}" style="position:relative;min-height:100vh;background:#070a10;isolation:isolate">
+  <div style="position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden">
+    <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:60px 60px;animation:gridPan 8s linear infinite;mask-image:radial-gradient(ellipse 80% 50% at 50% 0%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 80% 50% at 50% 0%,#000 30%,transparent 75%)"></div>
+    <div style="position:absolute;top:-160px;left:-120px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(78,245,203,.16),transparent 65%);filter:blur(50px);animation:blobFloat 18s ease-in-out infinite"></div>
+  </div>
+
+  <!-- NAV -->
+  <nav style="position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px 0;backdrop-filter:blur(14px);background:rgba(7,10,16,.6);border-bottom:1px solid rgba(255,255,255,.06)">
+    <a href="Home.dc.html" style="display:flex;align-items:center;gap:12px;padding-left:clamp(20px,5vw,64px)">
+      <span style="display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#4ef5cb,#7b8cff);color:#06121a;font-family:'Space Grotesk';font-weight:700;font-size:17px;box-shadow:0 0 20px rgba(78,245,203,.4)">MA</span>
+      <span style="font-family:'Space Grotesk';font-weight:600;font-size:16px;letter-spacing:-.01em">Muhammad Abubakar</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:8px;padding-right:clamp(20px,5vw,64px)">
+      <a href="Home.dc.html" style="padding:9px 16px;border-radius:9px;font-size:14px;font-weight:500;color:#aab4c2" style-hover="color:#fff">Home</a>
+      <a href="Projects.dc.html" style="padding:9px 16px;border-radius:9px;font-size:14px;font-weight:500;color:#aab4c2" style-hover="color:#fff">Projects</a>
+      <a href="About.dc.html" style="padding:9px 16px;border-radius:9px;font-size:14px;font-weight:600;color:#4ef5cb;background:rgba(78,245,203,.08)">About</a>
+      <a href="Contact.dc.html" style="margin-left:8px;padding:10px 20px;border-radius:9px;font-size:14px;font-weight:600;color:#06121a;background:linear-gradient(135deg,#4ef5cb,#3ad9ff);box-shadow:0 0 22px rgba(78,245,203,.35);white-space:nowrap" style-hover="transform:translateY(-1px)">Hire me</a>
+    </div>
+  </nav>
+
+  <!-- INTRO -->
+  <section style="position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:160px clamp(20px,5vw,64px) 40px;display:grid;grid-template-columns:340px 1fr;gap:56px;align-items:center">
+    <div data-reveal style="opacity:0;transform:translateY(24px);transition:all .6s cubic-bezier(.2,.7,.2,1);position:relative;justify-self:center">
+      <div style="position:absolute;inset:-14px;border-radius:24px;background:conic-gradient(from 0deg,#4ef5cb,#7b8cff,#4ef5cb);filter:blur(18px);opacity:.4;animation:ringSpin 12s linear infinite"></div>
+      <img src="assets/profile.jpeg" alt="Muhammad Abubakar" style="position:relative;width:320px;height:380px;object-fit:cover;border-radius:20px;border:1px solid rgba(255,255,255,.12)">
+      <div style="position:absolute;bottom:16px;left:16px;right:16px;display:flex;align-items:center;gap:9px;padding:10px 14px;border-radius:11px;background:rgba(7,10,16,.7);backdrop-filter:blur(8px);border:1px solid rgba(78,245,203,.25)">
+        <span style="width:9px;height:9px;border-radius:50%;background:#4ef5cb;box-shadow:0 0 10px #4ef5cb"></span>
+        <span style="font-family:'JetBrains Mono';font-size:12px;color:#4ef5cb">Available for work</span>
+      </div>
+    </div>
+    <div data-reveal style="opacity:0;transform:translateY(24px);transition:all .6s cubic-bezier(.2,.7,.2,1) .12s">
+      <div style="font-family:'JetBrains Mono';font-size:13px;color:#4ef5cb;letter-spacing:.05em;margin-bottom:14px">// ABOUT ME</div>
+      <h1 style="font-family:'Space Grotesk';font-weight:700;font-size:clamp(34px,4.6vw,56px);line-height:1.05;letter-spacing:-.03em;margin-bottom:22px">AI engineer turning language models into reliable systems.</h1>
+      <p style="font-size:17px;line-height:1.7;color:#9aa6b6;margin-bottom:18px">I'm an AI / Python Developer and LLM Engineer based in Swabi, Pakistan, specializing in agentic workflows, RAG pipelines and end-to-end automation. I like the hard part: taking a model from a notebook to a production system that businesses can actually depend on.</p>
+      <p style="font-size:17px;line-height:1.7;color:#9aa6b6;margin-bottom:26px">Across roles at SAT Software House (PSEB), ProspectROI AI and Ethisol, I've engineered data-intelligence pipelines, built 75+ autonomous agents and shipped FastAPI microservices. I'm currently open to AI / LLM / Python roles across the UAE and remote.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:28px">
+        <div>
+          <div style="font-family:'JetBrains Mono';font-size:11px;color:#7e8a9a;letter-spacing:.05em;margin-bottom:9px">TOP SKILLS</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <sc-for list="{{ topSkills }}" as="s" hint-placeholder-count="3"><span style="padding:6px 12px;border-radius:8px;font-family:'JetBrains Mono';font-size:12px;color:#4ef5cb;background:rgba(78,245,203,.08);border:1px solid rgba(78,245,203,.18)">{{ s }}</span></sc-for>
+          </div>
+        </div>
+        <div>
+          <div style="font-family:'JetBrains Mono';font-size:11px;color:#7e8a9a;letter-spacing:.05em;margin-bottom:9px">LANGUAGES</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <sc-for list="{{ languages }}" as="l" hint-placeholder-count="2"><span style="padding:6px 12px;border-radius:8px;font-family:'JetBrains Mono';font-size:12px;color:#c3ccd8;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)">{{ l }}</span></sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPROACH -->
+  <section style="position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:50px clamp(20px,5vw,64px)">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px">
+      <sc-for list="{{ values }}" as="v" hint-placeholder-count="3">
+        <div data-reveal style="opacity:0;transform:translateY(24px);transition:all .55s cubic-bezier(.2,.7,.2,1);padding:28px;border-radius:16px;border:1px solid rgba(255,255,255,.08);background:rgba(13,18,28,.6)">
+          <div style="font-size:28px;margin-bottom:14px">{{ v.icon }}</div>
+          <h3 style="font-family:'Space Grotesk';font-weight:600;font-size:18px;margin-bottom:10px">{{ v.title }}</h3>
+          <p style="font-size:14.5px;line-height:1.6;color:#8a97a8">{{ v.text }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section style="position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:50px clamp(20px,5vw,64px)">
+    <div data-reveal style="opacity:0;transform:translateY(24px);transition:all .6s cubic-bezier(.2,.7,.2,1);margin-bottom:34px">
+      <div style="font-family:'JetBrains Mono';font-size:13px;color:#4ef5cb;letter-spacing:.05em;margin-bottom:12px">// JOURNEY</div>
+      <h2 style="font-family:'Space Grotesk';font-weight:700;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02em">Experience &amp; education</h2>
+    </div>
+    <div style="position:relative;padding-left:34px">
+      <div style="position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(#4ef5cb,rgba(123,140,255,.4),transparent)"></div>
+      <sc-for list="{{ timeline }}" as="t" hint-placeholder-count="4">
+        <div data-reveal style="opacity:0;transform:translateY(24px);transition:all .55s cubic-bezier(.2,.7,.2,1);position:relative;padding-bottom:34px">
+          <span style="position:absolute;left:-34px;top:5px;width:16px;height:16px;border-radius:50%;background:#070a10;border:2px solid {{ t.dot }};box-shadow:0 0 12px {{ t.dot }}"></span>
+          <div style="font-family:'JetBrains Mono';font-size:12.5px;color:#4ef5cb;margin-bottom:6px">{{ t.period }}</div>
+          <h3 style="font-family:'Space Grotesk';font-weight:600;font-size:20px;margin-bottom:3px">{{ t.title }}</h3>
+          <div style="font-size:14px;color:#7e8a9a;margin-bottom:12px">{{ t.org }}</div>
+          <p style="font-size:15px;line-height:1.6;color:#aab4c2;max-width:680px">{{ t.text }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- VERIFIED CREDENTIALS -->
+  <section style="position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:50px clamp(20px,5vw,64px)">
+    <div data-reveal style="opacity:0;transform:translateY(24px);transition:all .6s cubic-bezier(.2,.7,.2,1);margin-bottom:34px">
+      <div style="font-family:'JetBrains Mono';font-size:13px;color:#4ef5cb;letter-spacing:.05em;margin-bottom:12px">// CREDENTIALS</div>
+      <h2 style="font-family:'Space Grotesk';font-weight:700;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02em">Verified certificates</h2>
+      <p style="font-size:15px;color:#8a97a8;margin-top:10px">Click any certificate to view it full-size.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px">
+      <sc-for list="{{ credentials }}" as="c" hint-placeholder-count="6">
+        <div onClick="{{ c.open }}" data-reveal style="opacity:0;transform:translateY(24px);transition:all .55s cubic-bezier(.2,.7,.2,1);cursor:pointer;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:rgba(13,18,28,.6)" style-hover="border-color:rgba(78,245,203,.4);transform:translateY(-4px)">
+          <div style="position:relative;aspect-ratio:4/3;overflow:hidden;background:#0a0e15;border-bottom:1px solid rgba(255,255,255,.06)">
+            <img src="{{ c.img }}" alt="{{ c.title }}" style="width:100%;height:100%;object-fit:cover;object-position:top center">
+            <div style="position:absolute;top:10px;right:10px;display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:7px;background:rgba(7,10,16,.7);backdrop-filter:blur(6px);font-family:'JetBrains Mono';font-size:10.5px;color:#4ef5cb">⤢ View</div>
+          </div>
+          <div style="padding:18px 20px">
+            <h3 style="font-family:'Space Grotesk';font-weight:600;font-size:15px;line-height:1.3;margin-bottom:8px">{{ c.title }}</h3>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+              <span style="font-size:13px;color:#8a97a8">{{ c.issuer }}</span>
+              <span style="font-family:'JetBrains Mono';font-size:11px;color:#7b8cff;white-space:nowrap">{{ c.meta }}</span>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- MORE CERTIFICATIONS -->
+  <section style="position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:30px clamp(20px,5vw,64px) 80px">
+    <div data-reveal style="opacity:0;transform:translateY(24px);transition:all .6s cubic-bezier(.2,.7,.2,1);margin-bottom:26px">
+      <h3 style="font-family:'Space Grotesk';font-weight:600;font-size:20px;color:#c3ccd8">More certifications &amp; credentials</h3>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px">
+      <sc-for list="{{ certsMore }}" as="c" hint-placeholder-count="6">
+        <div data-reveal style="opacity:0;transform:translateY(24px);transition:all .5s cubic-bezier(.2,.7,.2,1);display:flex;align-items:center;gap:16px;padding:18px 22px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:rgba(13,18,28,.6)" style-hover="border-color:rgba(78,245,203,.3)">
+          <span style="display:grid;place-items:center;min-width:42px;width:42px;height:42px;border-radius:11px;font-size:18px;background:rgba(78,245,203,.1);border:1px solid rgba(78,245,203,.2)">{{ c.icon }}</span>
+          <div style="flex:1">
+            <div style="font-family:'Space Grotesk';font-weight:600;font-size:15px;line-height:1.35;margin-bottom:3px">{{ c.name }}</div>
+            <div style="font-size:13px;color:#7e8a9a">{{ c.issuer }}</div>
+          </div>
+          <sc-if value="{{ c.score }}" hint-placeholder-val="{{ false }}">
+            <span style="font-family:'JetBrains Mono';font-size:12px;font-weight:600;color:#4ef5cb;padding:5px 10px;border-radius:7px;background:rgba(78,245,203,.1);white-space:nowrap">{{ c.score }}</span>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <footer style="position:relative;z-index:1;border-top:1px solid rgba(255,255,255,.06);padding:40px clamp(20px,5vw,64px)">
+    <div style="max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px">
+      <div style="font-family:'JetBrains Mono';font-size:13px;color:#6b7787">© 2026 Muhammad Abubakar · Swabi, Pakistan</div>
+      <div style="display:flex;gap:20px;font-family:'JetBrains Mono';font-size:13px;color:#8a97a8">
+        <a href="https://github.com/ABUBAKAR755" target="_blank" style-hover="color:#4ef5cb">GitHub</a>
+        <a href="https://www.linkedin.com/in/abubakar755/" target="_blank" style-hover="color:#4ef5cb">LinkedIn</a>
+        <a href="{{ mailto }}" style-hover="color:#4ef5cb">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <sc-if value="{{ lightboxOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeLightbox }}" style="position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;background:rgba(4,6,10,.88);backdrop-filter:blur(10px);animation:fadeIn .25s ease;cursor:zoom-out">
+      <div style="font-family:'JetBrains Mono';font-size:13px;color:#9aa6b6;margin-bottom:16px;text-align:center">{{ lightboxTitle }}</div>
+      <img src="{{ lightboxImg }}" alt="{{ lightboxTitle }}" style="max-width:min(1000px,92vw);max-height:78vh;object-fit:contain;border-radius:12px;border:1px solid rgba(255,255,255,.15);box-shadow:0 30px 90px rgba(0,0,0,.6);animation:popIn .3s cubic-bezier(.2,.7,.2,1)">
+      <button onClick="{{ closeLightbox }}" style="margin-top:20px;padding:11px 22px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;color:#e8eef5;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)">Close ✕</button>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    this.rootRef = React.createRef();
+    this.state = { lb: null };
+    this._onKey = (e)=>{ if(e.key==='Escape') this.setState({lb:null}); };
+  }
+  componentDidMount(){ this._kick(); document.addEventListener('keydown', this._onKey); }
+  componentWillUnmount(){ document.removeEventListener('keydown', this._onKey); }
+  _kick(){ if(this._started) return; this._started = true; setTimeout(()=>this._init(0), 30); }
+  _init(tries){
+    const root = (this.rootRef && this.rootRef.current) || document;
+    const reveals = root.querySelectorAll('[data-reveal]');
+    if(!reveals.length && tries < 20){ setTimeout(()=>this._init(tries+1), 80); return; }
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(en=>{ if(en.isIntersecting){ en.target.style.opacity='1'; en.target.style.transform='translateY(0)'; io.unobserve(en.target);} });
+    },{threshold:.1});
+    reveals.forEach(el=>io.observe(el));
+    setTimeout(()=>{ reveals.forEach(el=>{ el.style.opacity='1'; el.style.transform='translateY(0)'; }); }, 2600);
+  }
+  renderVals(){
+    this._kick();
+    const credentials = [
+      {img:'assets/certs/udemy-b.jpg', title:'The AI Engineer Course 2025: Complete AI Engineer Bootcamp', issuer:'365 Careers · Udemy', meta:'Jul 2025 · 28h'},
+      {img:'assets/certs/udemy-a.jpg', title:'Machine Learning A-Z: AI, Python & R + ChatGPT', issuer:'SuperDataScience · Udemy', meta:'Jul 2025 · 43h'},
+      {img:'assets/cert-tensorflow.jpg', title:'Intro to TensorFlow for AI, ML & Deep Learning', issuer:'DeepLearning.AI · Coursera', meta:'Feb 2025'},
+      {img:'assets/certs/ibm-ai.jpg', title:'Introduction to Artificial Intelligence (AI)', issuer:'IBM · Coursera', meta:'Jan 2025'},
+      {img:'assets/cert-prospectroi.jpeg', title:'Certificate of Experience — Trainee Engineer', issuer:'ProspectROI AI', meta:'Aug–Nov 2025'},
+      {img:'assets/certs/aspire-offer.jpg', title:'Internship Offer — Python Developer', issuer:'Aspire Interns', meta:'May 2025'},
+    ].map(c=>({ ...c, open: ()=>this.setState({lb:c}) }));
+    const lb = this.state.lb;
+    return {
+      rootRef: this.rootRef,
+      mailto: 'mailto:'+['m.abubaakar755','gmail.com'].join('@'),
+      topSkills: ['Prompt Engineering','RAG','Large Language Models'],
+      languages: ['English — Professional','Urdu — Native'],
+      values: [
+        {icon:'🧩', title:'Systems, not demos', text:'I build for production — robust APIs, monitoring and clean ETL — so models keep working long after the demo.'},
+        {icon:'🤝', title:'Agentic by design', text:'Orchestrating LLM agents with LangGraph: task decomposition, tool use and real-time decision-making.'},
+        {icon:'⚡', title:'Measurable impact', text:'+40% lead conversion, ~70% less manual processing, 1M+ data points a day. I optimize for outcomes.'},
+      ],
+      timeline: [
+        {period:'Dec 2025 — May 2026', dot:'#4ef5cb', title:'Python / AI Developer', org:'SAT Software House (PSEB)', text:'Engineered automated data-extraction pipelines across 10+ government departments using Python, Apify and the Google Maps API. Built ETL workflows that cut manual processing time ~70%, and applied computer vision — object detection, image classification and facial recognition — for internal AI initiatives.'},
+        {period:'Sep — Dec 2025', dot:'#4ef5cb', title:'AI Developer', org:'ProspectROI AI', text:'Developed autonomous sales agents with LangChain and LangGraph, integrating GPT-4 and Claude into production CRM pipelines. Built n8n automations across email, chat and CRM, and delivered FastAPI microservices on Docker for scalable agent orchestration and real-time inference.'},
+        {period:'Jun — Jul 2025', dot:'#4ef5cb', title:'Artificial Intelligence Engineer', org:'Ethisol · Peshawar', text:'Prototyped machine-learning models and LLM integrations for early-stage AI products. Contributed to model evaluation, prompt engineering, Python API development, feature engineering and deployment of ML experiments.'},
+        {period:'2021 — Jul 2025', dot:'#7b8cff', title:'B.S. Computer Science', org:'University of Engineering & Technology, Mardan', text:'Graduated with a focus on AI/ML, data structures & algorithms, databases, networks and software development — backed by certifications from Stanford/DeepLearning.AI, Google, IBM and Meta.'},
+      ],
+      credentials,
+      certsMore: [
+        {icon:'🏅', name:'Supervised Machine Learning: Regression & Classification', issuer:'Stanford · DeepLearning.AI', score:'99.6%'},
+        {icon:'🏅', name:'Unsupervised Learning, Recommenders & RL', issuer:'DeepLearning.AI', score:'98.8%'},
+        {icon:'🎓', name:'Introduction to Back-End Development', issuer:'Meta · Coursera', score:'99%'},
+        {icon:'🤖', name:'Google AI Essentials', issuer:'Google · Coursera', score:''},
+        {icon:'📊', name:'What is Data Science?', issuer:'IBM · Coursera', score:''},
+        {icon:'🧠', name:'Introduction to Modern AI', issuer:'Cisco Networking Academy', score:''},
+        {icon:'📜', name:'Experience Certificate', issuer:'SAT Software House (PSEB)', score:''},
+        {icon:'💬', name:'Soft Skills Training (50-Day Program)', issuer:'OEC & ICMPD', score:''},
+      ],
+      lightboxOpen: !!lb,
+      lightboxImg: lb ? lb.img : '',
+      lightboxTitle: lb ? (lb.title + ' · ' + lb.issuer) : '',
+      closeLightbox: ()=>this.setState({lb:null}),
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:#070a10;color:#e8eef5;font-family:'Manrope',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  ::selection{background:rgba(78,245,203,.25);color:#fff}
+  a{text-decoration:none;color:inherit}
+  @keyframes blobFloat{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.12)}}
+  @keyframes blobFloat2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-50px,40px) scale(1.08)}}
+  @keyframes gridPan{0%{background-position:0 0}100%{background-position:0 60px}}
+  @keyframes lineIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+  @keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(78,245,203,.5)}70%{box-shadow:0 0 0 8px rgba(78,245,203,0)}}
+  @keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+  @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @keyframes dashFlow{to{stroke-dashoffset:-220}}
+  @keyframes nodeGlow{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.14)}}
+  @keyframes spinSlow{to{transform:rotate(360deg)}}
+  @keyframes ticker4{0%,18%{transform:translateY(0)}25%,43%{transform:translateY(-25%)}50%,68%{transform:translateY(-50%)}75%,93%{transform:translateY(-75%)}100%{transform:translateY(0)}}
+  @keyframes barGrow{from{transform:scaleX(0)}}
+</style>
+</helmet>
+
+<div ref="{{ rootRef }}" style="position:relative;min-height:100vh;background:#070a10;isolation:isolate">
+
+  <!-- ambient background -->
+  <div style="position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden">
+    <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:60px 60px;animation:gridPan 8s linear infinite;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%)"></div>
+    <div style="position:absolute;top:-180px;left:-120px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(78,245,203,.18),transparent 65%);filter:blur(40px);animation:blobFloat 16s ease-in-out infinite"></div>
+    <div style="position:absolute;top:240px;right:-160px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(164,123,255,.2),transparent 65%);filter:blur(50px);animation:blobFloat2 20s ease-in-out infinite"></div>
+    <div style="position:absolute;bottom:-200px;left:30%;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(91,184,255,.12),transparent 65%);filter:blur(55px);animation:blobFloat 24s ease-in-out infinite"></div>
+  </div>
+
+  <!-- NAV -->
+  <nav style="position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px 0;backdrop-filter:blur(14px);background:rgba(7,10,16,.6);border-bottom:1px solid rgba(255,255,255,.06)">
+    <a href="Home.dc.html" style="display:flex;align-items:center;gap:12px;padding-left:clamp(20px,5vw,64px)">
+      <span style="display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#4ef5cb,#7b8cff);color:#06121a;font-family:'Space Grotesk';font-weight:700;font-size:17px;box-shadow:0 0 20px rgba(78,245,203,.4)">MA</span>
+      <span style="font-family:'Space Grotesk';font-weight:600;font-size:16px;letter-spacing:-.01em">Muhammad Abubakar</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:8px;padding-right:clamp(20px,5vw,64px)">
+      <a href="Home.dc.html" style="padding:9px 16px;border-radius:9px;font-size:14px;font-weight:600;color:#4ef5cb;background:rgba(78,245,203,.08)">Home</a>
+      <a href="Projects.dc.html" style="padding:9px 16px;border-radius:9px;font-size:14px;font-weight:500;color:#aab4c2" style-hover="color:#fff">Projects</a>
+      <a href="About.dc.html" style="padding:9px 16px;border-radius:9px;font-size:14px;font-weight:500;color:#aab4c2" style-hover="color:#fff">About</a>
+      <a href="Contact.dc.html" style="margin-left:8px;padding:10px 20px;border-radius:9px;font-size:14px;font-weight:600;color:#06121a;background:linear-gradient(135deg,#4ef5cb,#3ad9ff);box-shadow:0 0 22px rgba(78,245,203,.35);white-space:nowrap" style-hover="transform:translateY(-1px)">Hire me</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section style="position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:170px clamp(20px,5vw,64px) 60px;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center">
+    <div>
+      <div style="display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border-radius:100px;border:1px solid rgba(78,245,203,.3);background:rgba(78,245,203,.06);font-family:'JetBrains Mono';font-size:12.5px;color:#4ef5cb;margin-bottom:28px">
+        <span style="width:8px;height:8px;border-radius:50%;background:#4ef5cb;animation:pulseDot 2s infinite"></span>
+        Open to UAE &amp; Remote roles
+      </div>
+      <h1 style="font-family:'Space Grotesk';font-weight:700;font-size:clamp(38px,5.4vw,68px);line-height:1.04;letter-spacing:-.03em;margin-bottom:22px">
+        I build <span style="background:linear-gradient(110deg,#4ef5cb,#5bb8ff 45%,#a47bff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#4ef5cb">agentic AI</span><br>systems &amp; automation<br>pipelines.
+      </h1>
+      <p style="font-size:18px;line-height:1.6;color:#9aa6b6;max-width:520px;margin-bottom:34px">
+        AI / Python Developer &amp; LLM Engineer specializing in LangChain, LangGraph, RAG and production-grade automation. Currently engineering data-intelligence systems at SAT Software House (PSEB).
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;margin-bottom:40px">
+        <a href="Projects.dc.html" style="display:inline-flex;align-items:center;gap:9px;padding:14px 26px;border-radius:11px;font-weight:600;font-size:15px;color:#06121a;background:linear-gradient(135deg,#4ef5cb,#3ad9ff);box-shadow:0 8px 30px rgba(78,245,203,.3)" style-hover="transform:translateY(-2px)">View my work →</a>
+        <a href="Contact.dc.html" style="display:inline-flex;align-items:center;gap:9px;padding:14px 26px;border-radius:11px;font-weight:600;font-size:15px;color:#e8eef5;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.03)" style-hover="border-color:rgba(78,245,203,.5);color:#4ef5cb">Get in touch</a>
+      </div>
+      <div style="display:flex;align-items:center;gap:22px;font-family:'JetBrains Mono';font-size:13px;color:#7e8a9a">
+        <a href="https://github.com/ABUBAKAR755" target="_blank" style="display:flex;align-items:center;gap:7px" style-hover="color:#4ef5cb">↗ github.com/ABUBAKAR755</a>
+        <a href="https://www.linkedin.com/in/abubakar755/" target="_blank" style="display:flex;align-items:center;gap:7px" style-hover="color:#4ef5cb">↗ linkedin.com/in/abubakar755</a>
+      </div>
+    </div>
+
+    <!-- live agent graph -->
+    <div style="animation:floatY 7s ease-in-out infinite">
+      <div style="border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:linear-gradient(160deg,rgba(16,21,32,.9),rgba(11,15,23,.92));backdrop-filter:blur(10px);box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(78,245,203,.06)">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-bottom:1px solid rgba(255,255,255,.07)">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#4ef5cb,#a47bff);color:#06121a;font-size:14px">⬡</span>
+            <span style="font-family:'Space Grotesk';font-weight:600;font-size:14px;color:#e8eef5">Agent Orchestration</span>
+          </div>
+          <span style="display:inline-flex;align-items:center;gap:7px;font-family:'JetBrains Mono';font-size:11px;color:#4ef5cb;padding:4px 10px;border-radius:7px;background:rgba(78,245,203,.08)"><span style="width:7px;height:7px;border-radius:50%;background:#4ef5cb;animation:pulseDot 2s infinite"></span>running</span>
+        </div>
+        <div style="padding:6px 6px 0">
+          <svg viewBox="0 0 400 350" style="width:100%;height:auto;display:block">
+            <defs>
+              <radialGradient id="coreG" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#7af7d8"/><stop offset="100%" stop-color="#2bd6c0"/></radialGradient>
+            </defs>
+            <path id="e1" d="M200,178 L92,62" fill="none" stroke="rgba(78,245,203,.35)" stroke-width="1.5" stroke-dasharray="4 7" style="animation:dashFlow 3s linear infinite"></path>
+            <path id="e2" d="M200,178 L308,62" fill="none" stroke="rgba(164,123,255,.35)" stroke-width="1.5" stroke-dasharray="4 7" style="animation:dashFlow 3.4s linear infinite"></path>
+            <path id="e3" d="M200,178 L350,178" fill="none" stroke="rgba(91,155,255,.35)" stroke-width="1.5" stroke-dasharray="4 7" style="animation:dashFlow 2.6s linear infinite"></path>
+            <path id="e4" d="M200,178 L306,292" fill="none" stroke="rgba(78,245,203,.35)" stroke-width="1.5" stroke-dasharray="4 7" style="animation:dashFlow 3.2s linear infinite"></path>
+            <path id="e5" d="M200,178 L94,292" fill="none" stroke="rgba(110,231,183,.35)" stroke-width="1.5" stroke-dasharray="4 7" style="animation:dashFlow 2.9s linear infinite"></path>
+            <path id="e6" d="M200,178 L52,178" fill="none" stroke="rgba(164,123,255,.35)" stroke-width="1.5" stroke-dasharray="4 7" style="animation:dashFlow 3.6s linear infinite"></path>
+            <circle r="3.4" fill="#4ef5cb"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#e1"></mpath></animateMotion></circle>
+            <circle r="3.4" fill="#a47bff"><animateMotion dur="2.6s" begin="0.4s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#e2"></mpath></animateMotion></circle>
+            <circle r="3.4" fill="#5b9bff"><animateMotion dur="1.9s" begin="0.2s" repeatCount="indefinite"><mpath href="#e3"></mpath></animateMotion></circle>
+            <circle r="3.4" fill="#4ef5cb"><animateMotion dur="2.4s" begin="0.6s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#e4"></mpath></animateMotion></circle>
+            <circle r="3.4" fill="#6ee7b7"><animateMotion dur="2.1s" begin="0.3s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#e5"></mpath></animateMotion></circle>
+            <circle r="3.4" fill="#a47bff"><animateMotion dur="2.7s" begin="0.5s" repeatCount="indefinite"><mpath href="#e6"></mpath></animateMotion></circle>
+            <g font-family="'JetBrains Mono'" font-size="10.5" text-anchor="middle">
+              <g transform="translate(92,62)"><circle r="22" fill="rgba(78,245,203,.12)" style="transform-box:fill-box;transform-origin:center;animation:nodeGlow 3s ease-in-out infinite"></circle><circle r="15" fill="#0c111b" stroke="#4ef5cb" stroke-width="1.5"></circle><text y="3.5" fill="#4ef5cb" font-size="13">◇</text><text y="38" fill="#aab4c2">Planner</text></g>
+              <g transform="translate(308,62)"><circle r="22" fill="rgba(164,123,255,.12)" style="transform-box:fill-box;transform-origin:center;animation:nodeGlow 3.3s ease-in-out infinite .3s"></circle><circle r="15" fill="#0c111b" stroke="#a47bff" stroke-width="1.5"></circle><text y="3.5" fill="#a47bff" font-size="13">⌕</text><text y="38" fill="#aab4c2">Retriever</text></g>
+              <g transform="translate(350,178)"><circle r="22" fill="rgba(91,155,255,.12)" style="transform-box:fill-box;transform-origin:center;animation:nodeGlow 2.7s ease-in-out infinite .5s"></circle><circle r="15" fill="#0c111b" stroke="#5b9bff" stroke-width="1.5"></circle><text y="3.5" fill="#5b9bff" font-size="12">⚙</text><text y="38" fill="#aab4c2">Tools</text></g>
+              <g transform="translate(306,292)"><circle r="22" fill="rgba(78,245,203,.12)" style="transform-box:fill-box;transform-origin:center;animation:nodeGlow 3.1s ease-in-out infinite .2s"></circle><circle r="15" fill="#0c111b" stroke="#4ef5cb" stroke-width="1.5"></circle><text y="3.5" fill="#4ef5cb" font-size="12">▤</text><text y="38" fill="#aab4c2">Memory</text></g>
+              <g transform="translate(94,292)"><circle r="22" fill="rgba(110,231,183,.12)" style="transform-box:fill-box;transform-origin:center;animation:nodeGlow 2.9s ease-in-out infinite .4s"></circle><circle r="15" fill="#0c111b" stroke="#6ee7b7" stroke-width="1.5"></circle><text y="3.5" fill="#6ee7b7" font-size="12">➤</text><text y="38" fill="#aab4c2">Output</text></g>
+              <g transform="translate(52,178)"><circle r="22" fill="rgba(164,123,255,.12)" style="transform-box:fill-box;transform-origin:center;animation:nodeGlow 3.5s ease-in-out infinite .6s"></circle><circle r="15" fill="#0c111b" stroke="#a47bff" stroke-width="1.5"></circle><text y="3.5" fill="#a47bff" font-size="11">LLM</text><text y="38" fill="#aab4c2">Model</text></g>
+              <g transform="translate(200,178)"><circle r="38" fill="none" stroke="rgba(78,245,203,.25)" stroke-width="1" stroke-dasharray="3 6" style="transform-box:fill-box;transform-origin:center;animation:spinSlow 14s linear infinite"></circle><circle r="28" fill="url(#coreG)" opacity=".18" style="transform-box:fill-box;transform-origin:center;animation:nodeGlow 2.4s ease-in-out infinite"></circle><circle r="22" fill="#0c111b" stroke="url(#coreG)" stroke-width="2"></circle><text y="-1" fill="#4ef5cb" font-size="14">⬡</text><text y="13" fill="#7e8a9a" font-size="8">core</text></g>
+            </g>
+          </svg>
+        </div>
+        <div style="margin:4px 14px 16px;padding:11px 14px;border-radius:11px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);height:22px;overflow:hidden;font-family:'JetBrains Mono';font-size:12px">
+          <div style="animation:ticker4 9s ease-in-out infinite">
+            <div style="height:22px;line-height:22px;color:#aab4c2"><span style="color:#4ef5cb">▸ planner</span> decomposing task into 6 steps</div>
+            <div style="height:22px;line-height:22px;color:#aab4c2"><span style="color:#a47bff">▸ retriever</span> ranked 1,204 documents</div>
+            <div style="height:22px;line-height:22px;color:#aab4c2"><span style="color:#5b9bff">▸ tools</span> google_maps_api · 200 OK</div>
+            <div style="height:22px;line-height:22px;color:#aab4c2"><span style="color:#6ee7b7">✓ output</span> lead qualified · +40% conv.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section style="position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:30px clamp(20px,5vw,64px) 70px">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px">
+      <div data-reveal style="opacity:0;transform:translateY(24px);transition:all .6s cubic-bezier(.2,.7,.2,1);padding:26px 22px;border-radius:16px;border:1px solid rgba(255,255,255,.08);background:rgba(13,18,28,.6)">
+        <div style="font-family:'Space Grotesk';font-weight:700;font-size:42px;color:#4ef5cb;line-height:1"><span data-count="75" data-suffix="+">0</span></div>
+        <div style="margin-top:10px;font-size:14px;color:#8a97a8;line-height:1.4">AI agents architected &amp; deployed</div>
+      </div>
+      <div data-reveal style="opacity:0;transform:translateY(24px);transition:all .6s cubic-bezier(.2,.7,.2,1) .08s;padding:26px 22px;border-radius:16px;border:1px solid rgba(255,255,255,.08);background:rgba(13,18,28,.6)">
+        <div style="font-family:'Space Grotesk';font-weight:700;font-size:42px;color:#4ef5cb;line-height:1"><span data-count="1" data-suffix="M+">0</span></div>
+        <div style="margin-top:10px;font-size:14px;color:#8a97a8;line-height:1.4">Data points processed daily</div>
+      </div>
+      <div data-reveal style="opacity:0;transform:translateY(24px);transition:all .6s cubic-bezier(.2,.7,.2,1) .16s;padding:26px 22px;border-radius:16px;border:1px solid rgba(255,255,255,.08);background:rgba(13,18,28,.6)">
+        <div style="font-family:'Space Grotesk';font-weight:700;font-size:42px;color:#4ef5cb;line-height:1"><span data-count="40" data-suffix="%">0</span></div>
+        <div style="margin-top:10px;font-size:14px;color:#8a97a8;line-height:1.4">Lead conversion lift for clients</div>
+      </div>
+      <div data-reveal style="opacity:0;transform:translateY(24px);transition:all .6s cubic-bezier(.2,.7,.2,1) .24s;padding:26px 22px;border-radius:16px;border:1px solid rgba(255,255,255,.08);background:rgba(13,18,28,.6)">
+        <div style="font-family:'Space Grotesk';font-weight:700;font-size:42px;color:#4ef5cb;line-height:1"><span data-count="10" data-suffix="+">0</span></div>
+        <div style="margin-top:10px;font-size:14px;color:#8a97a8;line-height:1.4">Gov departments served</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section style="position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:50px clamp(20px,5vw,64px)">
+    <div data-reveal style="opacity:0;transform:translateY(24px);transition:all .6s cubic-bezier(.2,.7,.2,1);margin-bottom:38px">
+      <div style="font-family:'JetBrains Mono';font-size:13px;color:#4ef5cb;letter-spacing:.05em;margin-bottom:12px">// CAPABILITIES</div>
+      <h2 style="font-family:'Space Grotesk';font-weight:700;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02em">The stack I build with</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:18px">
+      <sc-for list="{{ skillGroups }}" as="g" hint-placeholder-count="4">
+        <div data-reveal style="opacity:0;transform:translateY(24px);transition:all .6s cubic-bezier(.2,.7,.2,1);padding:28px;border-radius:16px;border:1px solid rgba(255,255,255,.08);background:rgba(13,18,28,.6)" style-hover="border-color:rgba(78,245,203,.3)">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px">
+            <span style="font-size:22px">{{ g.icon }}</span>
+            <span style="font-family:'Space Grotesk';font-weight:600;font-size:18px">{{ g.title }}</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:9px">
+            <sc-for list="{{ g.items }}" as="t" hint-placeholder-count="5">
+              <span style="padding:7px 13px;border-radius:8px;font-family:'JetBrains Mono';font-size:12.5px;color:#c3ccd8;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)">{{ t }}</span>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- FEATURED PROJECTS -->
+  <section style="position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:60px clamp(20px,5vw,64px)">
+    <div data-reveal style="opacity:0;transform:translateY(24px);transition:all .6s cubic-bezier(.2,.7,.2,1);display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:38px;flex-wrap:wrap;gap:16px">
+      <div>
+        <div style="font-family:'JetBrains Mono';font-size:13px;color:#4ef5cb;letter-spacing:.05em;margin-bottom:12px">// SELECTED WORK</div>
+        <h2 style="font-family:'Space Grotesk';font-weight:700;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02em">Featured projects</h2>
+      </div>
+      <a href="Projects.dc.html" style="font-family:'JetBrains Mono';font-size:14px;color:#4ef5cb;padding-bottom:6px;border-bottom:1px solid rgba(78,245,203,.4)" style-hover="border-color:#4ef5cb">View all 7 →</a>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px">
+      <sc-for list="{{ featured }}" as="p" hint-placeholder-count="3">
+        <a href="Projects.dc.html" data-reveal style="opacity:0;transform:translateY(24px);transition:all .6s cubic-bezier(.2,.7,.2,1);display:block;padding:26px;border-radius:16px;border:1px solid rgba(255,255,255,.08);background:rgba(13,18,28,.6);position:relative;overflow:hidden" style-hover="border-color:rgba(78,245,203,.35);transform:translateY(-4px)">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+            <span style="display:grid;place-items:center;width:46px;height:46px;border-radius:12px;font-size:22px;background:rgba(78,245,203,.1);border:1px solid rgba(78,245,203,.2)">{{ p.icon }}</span>
+            <span style="font-family:'JetBrains Mono';font-size:11px;color:#6b7787;padding:5px 10px;border-radius:6px;background:rgba(255,255,255,.04)">{{ p.tag }}</span>
+          </div>
+          <h3 style="font-family:'Space Grotesk';font-weight:600;font-size:19px;margin-bottom:10px;line-height:1.25">{{ p.name }}</h3>
+          <p style="font-size:14px;line-height:1.55;color:#8a97a8;margin-bottom:18px">{{ p.blurb }}</p>
+          <div style="display:flex;flex-wrap:wrap;gap:7px">
+            <sc-for list="{{ p.stack }}" as="s" hint-placeholder-count="3">
+              <span style="font-family:'JetBrains Mono';font-size:11px;color:#7b8cff">{{ s }}</span>
+            </sc-for>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE TEASER -->
+  <section style="position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:60px clamp(20px,5vw,64px)">
+    <div data-reveal style="opacity:0;transform:translateY(24px);transition:all .6s cubic-bezier(.2,.7,.2,1);margin-bottom:38px">
+      <div style="font-family:'JetBrains Mono';font-size:13px;color:#4ef5cb;letter-spacing:.05em;margin-bottom:12px">// TIMELINE</div>
+      <h2 style="font-family:'Space Grotesk';font-weight:700;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02em">Where I've worked</h2>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:0">
+      <sc-for list="{{ experience }}" as="e" hint-placeholder-count="3">
+        <div data-reveal style="opacity:0;transform:translateY(24px);transition:all .6s cubic-bezier(.2,.7,.2,1);display:grid;grid-template-columns:180px 1fr;gap:28px;padding:26px 0;border-top:1px solid rgba(255,255,255,.08)">
+          <div style="font-family:'JetBrains Mono';font-size:13px;color:#4ef5cb;padding-top:4px">{{ e.period }}</div>
+          <div>
+            <h3 style="font-family:'Space Grotesk';font-weight:600;font-size:20px;margin-bottom:4px">{{ e.role }}</h3>
+            <div style="font-size:14px;color:#8a97a8;margin-bottom:14px">{{ e.company }}</div>
+            <p style="font-size:15px;line-height:1.6;color:#aab4c2;max-width:680px">{{ e.summary }}</p>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:70px clamp(20px,5vw,64px) 90px">
+    <div data-reveal style="opacity:0;transform:translateY(24px);transition:all .6s cubic-bezier(.2,.7,.2,1);position:relative;overflow:hidden;border-radius:24px;border:1px solid rgba(78,245,203,.2);background:linear-gradient(135deg,rgba(78,245,203,.08),rgba(123,140,255,.08));padding:clamp(40px,6vw,72px);text-align:center">
+      <div style="position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:500px;height:300px;background:radial-gradient(circle,rgba(78,245,203,.2),transparent 70%);filter:blur(40px);pointer-events:none"></div>
+      <div style="position:relative">
+        <h2 style="font-family:'Space Grotesk';font-weight:700;font-size:clamp(30px,4vw,48px);letter-spacing:-.02em;margin-bottom:18px">Let's build something intelligent.</h2>
+        <p style="font-size:18px;color:#9aa6b6;max-width:520px;margin:0 auto 32px;line-height:1.6">Open to AI Engineer, LLM Engineer &amp; Python Developer roles — UAE &amp; Remote.</p>
+        <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+          <a href="Contact.dc.html" style="padding:15px 30px;border-radius:11px;font-weight:600;font-size:15px;color:#06121a;background:linear-gradient(135deg,#4ef5cb,#3ad9ff);box-shadow:0 8px 30px rgba(78,245,203,.3)" style-hover="transform:translateY(-2px)">Start a conversation</a>
+          <a href="{{ mailto }}" style="padding:15px 30px;border-radius:11px;font-weight:600;font-size:15px;color:#e8eef5;border:1px solid rgba(255,255,255,.16)" style-hover="border-color:rgba(78,245,203,.5);color:#4ef5cb">Email me</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="position:relative;z-index:1;border-top:1px solid rgba(255,255,255,.06);padding:40px clamp(20px,5vw,64px)">
+    <div style="max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px">
+      <div style="font-family:'JetBrains Mono';font-size:13px;color:#6b7787">© 2026 Muhammad Abubakar · Swabi, Pakistan</div>
+      <div style="display:flex;gap:20px;font-family:'JetBrains Mono';font-size:13px;color:#8a97a8">
+        <a href="https://github.com/ABUBAKAR755" target="_blank" style-hover="color:#4ef5cb">GitHub</a>
+        <a href="https://www.linkedin.com/in/abubakar755/" target="_blank" style-hover="color:#4ef5cb">LinkedIn</a>
+        <a href="{{ mailto }}" style-hover="color:#4ef5cb">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCROLL PROGRESS -->
+  <div style="position:fixed;top:0;left:0;right:0;z-index:60;height:3px;pointer-events:none">
+    <div id="mc-progress" style="height:100%;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#4ef5cb,#7b8cff);box-shadow:0 0 12px rgba(78,245,203,.5)"></div>
+  </div>
+
+  <!-- BACK TO TOP -->
+  <button id="mc-top" onClick="{{ scrollTop }}" aria-label="Back to top" style="position:fixed;left:28px;bottom:28px;z-index:60;width:46px;height:46px;border-radius:12px;cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s;color:#e8eef5;background:rgba(13,18,28,.85);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);font-size:18px" style-hover="border-color:rgba(78,245,203,.5);color:#4ef5cb">↑</button>
+
+  <!-- AI ASSISTANT -->
+  <div style="position:fixed;right:28px;bottom:28px;z-index:70;display:flex;flex-direction:column;align-items:flex-end;gap:14px">
+    <sc-if value="{{ chatOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="width:min(380px,calc(100vw - 40px));height:520px;max-height:calc(100vh - 120px);display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:rgba(11,15,23,.96);backdrop-filter:blur(16px);border:1px solid rgba(78,245,203,.22);box-shadow:0 30px 80px rgba(0,0,0,.55);animation:popIn .28s cubic-bezier(.2,.7,.2,1)">
+        <!-- header -->
+        <div style="display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02)">
+          <span style="display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#4ef5cb,#7b8cff);color:#06121a;font-size:18px">🤖</span>
+          <div style="flex:1">
+            <div style="font-family:'Space Grotesk';font-weight:600;font-size:15px">Ask Abubakar's AI</div>
+            <div style="display:flex;align-items:center;gap:6px;font-family:'JetBrains Mono';font-size:11px;color:#4ef5cb"><span style="width:7px;height:7px;border-radius:50%;background:#4ef5cb;animation:pulseDot 2s infinite"></span>powered by an LLM</div>
+          </div>
+          <button onClick="{{ closeChat }}" aria-label="Close" style="width:30px;height:30px;border-radius:8px;cursor:pointer;color:#9aa6b6;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font-size:14px" style-hover="color:#fff">✕</button>
+        </div>
+        <!-- messages -->
+        <div style="flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:flex-start">
+            <div style="max-width:82%;padding:11px 14px;border-radius:14px;font-size:13.5px;line-height:1.55;background:rgba(255,255,255,.05);color:#e8eef5;border:1px solid rgba(255,255,255,.08)">Hi! 👋 I'm Abubakar's AI assistant. Ask me anything about his experience, skills, projects or how to work with him.</div>
+          </div>
+          <sc-for list="{{ chatMsgs }}" as="m" hint-placeholder-count="0">
+            <div style="display:flex;justify-content:{{ m.justify }}">
+              <div style="max-width:82%;padding:11px 14px;border-radius:14px;font-size:13.5px;line-height:1.55;white-space:pre-wrap;background:{{ m.bg }};color:{{ m.color }};border:{{ m.border }}">{{ m.text }}</div>
+            </div>
+          </sc-for>
+          <sc-if value="{{ thinking }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;justify-content:flex-start">
+              <div style="padding:13px 16px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);display:flex;gap:5px">
+                <span style="width:7px;height:7px;border-radius:50%;background:#4ef5cb;animation:pulseDot 1.2s infinite"></span>
+                <span style="width:7px;height:7px;border-radius:50%;background:#4ef5cb;animation:pulseDot 1.2s infinite .2s"></span>
+                <span style="width:7px;height:7px;border-radius:50%;background:#4ef5cb;animation:pulseDot 1.2s infinite .4s"></span>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ showSuggestions }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px">
+              <sc-for list="{{ suggestions }}" as="s" hint-placeholder-count="4">
+                <button onClick="{{ s.onClick }}" style="text-align:left;padding:10px 13px;border-radius:11px;cursor:pointer;font-size:13px;color:#c3ccd8;background:rgba(78,245,203,.05);border:1px solid rgba(78,245,203,.16)" style-hover="border-color:rgba(78,245,203,.45);color:#4ef5cb">{{ s.label }}</button>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+        <!-- input -->
+        <div style="display:flex;gap:10px;padding:14px;border-top:1px solid rgba(255,255,255,.08)">
+          <input value="{{ input }}" onInput="{{ onChatInput }}" onKeyDown="{{ onChatKey }}" placeholder="Ask a question..." style="flex:1;padding:12px 14px;border-radius:11px;font-size:14px;color:#e8eef5;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);outline:none;font-family:'Manrope',sans-serif">
+          <button onClick="{{ sendChat }}" aria-label="Send" style="width:46px;border-radius:11px;cursor:pointer;color:#06121a;background:linear-gradient(135deg,#4ef5cb,#3ad9ff);border:none;font-size:16px;font-weight:700" style-hover="transform:translateY(-1px)">↑</button>
+        </div>
+      </div>
+    </sc-if>
+    <button onClick="{{ toggleChat }}" aria-label="Open AI assistant" style="display:flex;align-items:center;gap:10px;padding:14px 20px;border-radius:100px;cursor:pointer;color:#06121a;background:linear-gradient(135deg,#4ef5cb,#3ad9ff);border:none;box-shadow:0 10px 34px rgba(78,245,203,.4);font-family:'Space Grotesk';font-weight:600;font-size:15px" style-hover="transform:translateY(-2px)">
+      <span style="font-size:18px">{{ chatToggleIcon }}</span>
+      <sc-if value="{{ chatClosed }}" hint-placeholder-val="{{ true }}"><span>Ask my AI</span></sc-if>
+    </button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    this.rootRef = React.createRef();
+    this.state = { n:0, chatOpen:false, messages:[], input:'', thinking:false };
+  }
+  componentDidMount(){ this._kick(); this._scroll(); }
+  _scroll(){
+    const onScroll = ()=>{
+      const h = document.documentElement;
+      const pct = h.scrollTop / Math.max(1,(h.scrollHeight - h.clientHeight));
+      const bar = document.getElementById('mc-progress');
+      if(bar) bar.style.transform = 'scaleX('+pct+')';
+      const btn = document.getElementById('mc-top');
+      if(btn){ const show = h.scrollTop > 500; btn.style.opacity = show?'1':'0'; btn.style.pointerEvents = show?'auto':'none'; btn.style.transform = show?'translateY(0)':'translateY(12px)'; }
+    };
+    window.addEventListener('scroll', onScroll, {passive:true});
+    onScroll();
+  }
+  _fallback(q){
+    const s = q.toLowerCase();
+    if(/exp|work|job|role|company/.test(s)) return "Abubakar is an AI/Python Developer & LLM Engineer. He's worked at SAT Software House (PSEB), ProspectROI AI and Ethisol — building agentic AI systems, data pipelines and automation. See the timeline below for details.";
+    if(/skill|stack|tech|tool|language/.test(s)) return "His core stack: LangChain, LangGraph, RAG, Python, FastAPI, Docker, PyTorch, TensorFlow, Scikit-learn, PostgreSQL, Redis, AWS & GCP.";
+    if(/project|build|portfolio/.test(s)) return "Highlights include an LLM Sales Agent (75+ agents, +40% conversion), a government data-intelligence pipeline (10+ departments), and the NexaBoost agency site. Check the Projects page for all 7.";
+    if(/cert|course|study|degree|educat/.test(s)) return "He holds a B.S. in Computer Science (UET Mardan) plus certifications from DeepLearning.AI, Stanford, Google, IBM and Meta — view them on the About page.";
+    if(/contact|email|hire|reach|available/.test(s)) return "Abubakar is open to AI/LLM/Python roles in the UAE & remote. Reach him at "+['m.abubaakar755','gmail.com'].join('@')+" or via the Contact page.";
+    return "I can tell you about Abubakar's experience, skills, projects, certifications or how to get in touch. What would you like to know?";
+  }
+  async _ask(qArg){
+    const q = (qArg || this.state.input || '').trim();
+    if(!q || this.state.thinking) return;
+    const msgs = [...this.state.messages, {role:'user', text:q}];
+    this.setState({ messages: msgs, input:'', thinking:true });
+    const ctx = "You are the friendly AI assistant on Muhammad Abubakar's portfolio site. Answer the visitor concisely (2-4 sentences), professionally, referring to him as Abubakar/he. Use ONLY the facts below; if something isn't covered, suggest emailing him.\n\nFACTS:\n- AI/Python Developer & LLM Engineer in Swabi, Pakistan; open to UAE & remote roles.\n- SAT Software House (PSEB), Python/AI Developer, Dec 2025-May 2026: government data pipelines with Python, Apify & Google Maps API; ETL that cut manual processing ~70%; computer vision.\n- ProspectROI AI, AI Developer, Sep-Dec 2025: 75+ autonomous agents via LangChain/LangGraph with GPT-4 & Claude, n8n automations, FastAPI microservices; +40% lead conversion.\n- Ethisol, AI Engineer, Jun-Jul 2025: ML models, LLM integrations, prompt engineering.\n- Skills: LangChain, LangGraph, RAG, Python, FastAPI, Docker, PyTorch, TensorFlow, Scikit-learn, PostgreSQL, Redis, AWS, GCP.\n- Education: B.S. Computer Science, UET Mardan (2021-2025).\n- Certifications: Udemy AI Engineer Bootcamp & ML A-Z, TensorFlow (DeepLearning.AI), IBM Intro to AI, Stanford Supervised ML (99.6%), Google AI Essentials, Meta Back-End Dev.\n- Contact: "+['m.abubaakar755','gmail.com'].join('@')+", +92 340 5058254.\n\nVisitor question: "+q;
+    try{
+      let reply;
+      if(window.claude && window.claude.complete){ reply = await window.claude.complete(ctx); }
+      reply = (reply||'').trim() || this._fallback(q);
+      this.setState({ messages:[...msgs,{role:'bot',text:reply}], thinking:false });
+    }catch(e){
+      this.setState({ messages:[...msgs,{role:'bot',text:this._fallback(q)}], thinking:false });
+    }
+  }
+  _kick(){ if(this._started) return; this._started = true; setTimeout(()=>this._init(0), 30); }
+  _init(tries){
+    const root = (this.rootRef && this.rootRef.current) || document;
+    const reveals = root.querySelectorAll('[data-reveal]');
+    if(!reveals.length && tries < 20){ setTimeout(()=>this._init(tries+1), 80); return; }
+    // scroll reveals
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(en=>{
+        if(en.isIntersecting){
+          en.target.style.opacity = '1';
+          en.target.style.transform = 'translateY(0)';
+          io.unobserve(en.target);
+        }
+      });
+    },{threshold:.12});
+    reveals.forEach(el=>io.observe(el));
+    // safety: reveal anything still hidden after 2.5s
+    setTimeout(()=>{ reveals.forEach(el=>{ el.style.opacity='1'; el.style.transform='translateY(0)'; }); }, 2500);
+    // counters
+    const cio = new IntersectionObserver((entries)=>{
+      entries.forEach(en=>{
+        if(en.isIntersecting){
+          const el = en.target;
+          const target = parseFloat(el.getAttribute('data-count'));
+          const suffix = el.getAttribute('data-suffix')||'';
+          const dur = 1400, start = performance.now();
+          const step = (now)=>{
+            const t = Math.min((now-start)/dur,1);
+            const eased = 1-Math.pow(1-t,3);
+            const val = target*eased;
+            el.textContent = (target%1===0?Math.round(val):val.toFixed(1))+suffix;
+            if(t<1) requestAnimationFrame(step);
+            else el.textContent = target+suffix;
+          };
+          requestAnimationFrame(step);
+          cio.unobserve(el);
+        }
+      });
+    },{threshold:.5});
+    root.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+    return io;
+  }
+  renderVals(){
+    this._kick();
+    const email = ['m.abubaakar755','gmail.com'].join('@');
+    const suggestionList = ['What does Abubakar do?','What is his tech stack?','Tell me about his projects','Is he available to hire?'];
+    return {
+      rootRef: this.rootRef,
+      mailto: 'mailto:'+email,
+      chatOpen: this.state.chatOpen,
+      chatClosed: !this.state.chatOpen,
+      chatToggleIcon: this.state.chatOpen ? '⌄' : '🤖',
+      scrollTop: ()=>window.scrollTo({top:0,behavior:'smooth'}),
+      toggleChat: ()=>this.setState({chatOpen:!this.state.chatOpen}),
+      closeChat: ()=>this.setState({chatOpen:false}),
+      input: this.state.input,
+      onChatInput: (e)=>this.setState({input:e.target.value}),
+      onChatKey: (e)=>{ if(e.key==='Enter'){ e.preventDefault(); this._ask(); } },
+      sendChat: ()=>this._ask(),
+      thinking: this.state.thinking,
+      showSuggestions: this.state.messages.length===0,
+      suggestions: suggestionList.map(q=>({ label:q, onClick:()=>this._ask(q) })),
+      chatMsgs: this.state.messages.map(m=>({
+        text: m.text,
+        justify: m.role==='user' ? 'flex-end' : 'flex-start',
+        bg: m.role==='user' ? 'linear-gradient(135deg,#4ef5cb,#3ad9ff)' : 'rgba(255,255,255,.05)',
+        color: m.role==='user' ? '#06121a' : '#e8eef5',
+        border: m.role==='user' ? '1px solid transparent' : '1px solid rgba(255,255,255,.08)'
+      })),
+      skillGroups: [
+        {icon:'🧠', title:'LLM / Agentic AI', items:['LangChain','LangGraph','RAG','GPT-4','Claude','n8n','Vector Search','Google ADK']},
+        {icon:'🐍', title:'Languages & Backend', items:['Python','FastAPI','JavaScript','SQL','Django','REST APIs','C++']},
+        {icon:'📊', title:'ML / Deep Learning', items:['PyTorch','TensorFlow','Scikit-learn','Keras','OpenCV','Pandas','NumPy']},
+        {icon:'⚙️', title:'Data & Infrastructure', items:['Docker','PostgreSQL','Redis','Apify','AWS','GCP','ETL Pipelines','Git']},
+      ],
+      featured: [
+        {icon:'🤖', tag:'AGENTIC AI', name:'LLM Sales Agent', blurb:'Multi-agent LangGraph workflow for automated lead qualification & outreach across CRM, email and chat.', stack:['LangGraph','FastAPI','GPT-4']},
+        {icon:'🌐', tag:'WEB / NEXT.JS', name:'NexaBoost Agency', blurb:'Digital marketing agency site with dark glassmorphism UI, neon accents and Framer Motion animations.', stack:['Next.js 15','TypeScript','Tailwind']},
+        {icon:'🛰️', tag:'DATA ENGINEERING', name:'Gov Data Pipeline', blurb:'Large-scale scraping & ETL across 10+ government departments delivering clean BI datasets.', stack:['Python','Apify','FastAPI']},
+      ],
+      experience: [
+        {period:'Dec 2025 — May 2026', role:'Python / AI Developer', company:'SAT Software House (PSEB)', summary:'Engineered automated data-extraction pipelines across 10+ government departments using Python, Apify and the Google Maps API. Built ETL workflows that cut manual processing time ~70%, and applied computer vision — object detection, classification and facial recognition — for internal AI initiatives.'},
+        {period:'Sep — Dec 2025', role:'AI Developer', company:'ProspectROI AI', summary:'Developed autonomous sales agents with LangChain and LangGraph, integrating GPT-4 and Claude into production CRM pipelines. Built n8n automations across email, chat and CRM, and shipped FastAPI microservices on Docker for scalable agent orchestration.'},
+        {period:'Jun — Jul 2025', role:'AI Engineer', company:'Ethisol', summary:'Prototyped machine-learning models and LLM integrations for early-stage AI products — model evaluation, prompt engineering, Python API development, feature engineering and deployment of ML experiments.'},
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

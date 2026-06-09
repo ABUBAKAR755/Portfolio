@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:#070a10;color:#e8eef5;font-family:'Manrope',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  ::selection{background:rgba(78,245,203,.25);color:#fff}
+  a{text-decoration:none;color:inherit}
+  input,textarea{font-family:'Manrope',sans-serif}
+  input::placeholder,textarea::placeholder{color:#5b6675}
+  @keyframes blobFloat{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.12)}}
+  @keyframes blobFloat2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-50px,40px) scale(1.08)}}
+  @keyframes gridPan{0%{background-position:0 0}100%{background-position:0 60px}}
+  @keyframes popIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+  @keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(78,245,203,.5)}70%{box-shadow:0 0 0 8px rgba(78,245,203,0)}}
+</style>
+</helmet>
+
+<div ref="{{ rootRef }}" style="position:relative;min-height:100vh;background:#070a10;isolation:isolate;display:flex;flex-direction:column">
+  <div style="position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden">
+    <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:60px 60px;animation:gridPan 8s linear infinite;mask-image:radial-gradient(ellipse 90% 60% at 50% 30%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 30%,#000 30%,transparent 80%)"></div>
+    <div style="position:absolute;top:-120px;left:-120px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(78,245,203,.16),transparent 65%);filter:blur(50px);animation:blobFloat 18s ease-in-out infinite"></div>
+    <div style="position:absolute;bottom:-180px;right:-120px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(123,140,255,.14),transparent 65%);filter:blur(50px);animation:blobFloat2 22s ease-in-out infinite"></div>
+  </div>
+
+  <!-- NAV -->
+  <nav style="position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px 0;backdrop-filter:blur(14px);background:rgba(7,10,16,.6);border-bottom:1px solid rgba(255,255,255,.06)">
+    <a href="Home.dc.html" style="display:flex;align-items:center;gap:12px;padding-left:clamp(20px,5vw,64px)">
+      <span style="display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#4ef5cb,#7b8cff);color:#06121a;font-family:'Space Grotesk';font-weight:700;font-size:17px;box-shadow:0 0 20px rgba(78,245,203,.4)">MA</span>
+      <span style="font-family:'Space Grotesk';font-weight:600;font-size:16px;letter-spacing:-.01em">Muhammad Abubakar</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:8px;padding-right:clamp(20px,5vw,64px)">
+      <a href="Home.dc.html" style="padding:9px 16px;border-radius:9px;font-size:14px;font-weight:500;color:#aab4c2" style-hover="color:#fff">Home</a>
+      <a href="Projects.dc.html" style="padding:9px 16px;border-radius:9px;font-size:14px;font-weight:500;color:#aab4c2" style-hover="color:#fff">Projects</a>
+      <a href="About.dc.html" style="padding:9px 16px;border-radius:9px;font-size:14px;font-weight:500;color:#aab4c2" style-hover="color:#fff">About</a>
+      <a href="Contact.dc.html" style="margin-left:8px;padding:10px 20px;border-radius:9px;font-size:14px;font-weight:600;color:#06121a;background:linear-gradient(135deg,#4ef5cb,#3ad9ff);box-shadow:0 0 22px rgba(78,245,203,.35);white-space:nowrap">Hire me</a>
+    </div>
+  </nav>
+
+  <!-- BODY -->
+  <section style="position:relative;z-index:1;flex:1;max-width:1240px;width:100%;margin:0 auto;padding:160px clamp(20px,5vw,64px) 70px;display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start">
+    <!-- left -->
+    <div>
+      <div style="display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border-radius:100px;border:1px solid rgba(78,245,203,.3);background:rgba(78,245,203,.06);font-family:'JetBrains Mono';font-size:12.5px;color:#4ef5cb;margin-bottom:26px">
+        <span style="width:8px;height:8px;border-radius:50%;background:#4ef5cb;animation:pulseDot 2s infinite"></span>
+        Usually replies within a day
+      </div>
+      <h1 style="font-family:'Space Grotesk';font-weight:700;font-size:clamp(36px,5vw,60px);line-height:1.04;letter-spacing:-.03em;margin-bottom:20px">Let's talk.</h1>
+      <p style="font-size:17px;line-height:1.7;color:#9aa6b6;margin-bottom:34px;max-width:420px">Have a role, a project or an idea involving AI agents and automation? I'd love to hear about it. Open to UAE &amp; remote opportunities.</p>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <sc-for list="{{ contacts }}" as="c" hint-placeholder-count="4">
+          <a href="{{ c.href }}" target="_blank" style="display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:rgba(13,18,28,.6)" style-hover="border-color:rgba(78,245,203,.35);transform:translateX(4px)">
+            <span style="display:grid;place-items:center;width:44px;height:44px;border-radius:11px;font-size:19px;background:rgba(78,245,203,.1);border:1px solid rgba(78,245,203,.2)">{{ c.icon }}</span>
+            <div>
+              <div style="font-size:12px;color:#7e8a9a;font-family:'JetBrains Mono';margin-bottom:2px">{{ c.label }}</div>
+              <div style="font-size:15px;font-weight:600;color:#e8eef5">{{ c.value }}</div>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+
+    <!-- right: form -->
+    <div style="position:relative;border-radius:22px;border:1px solid rgba(255,255,255,.1);background:rgba(13,18,28,.7);backdrop-filter:blur(12px);padding:clamp(28px,4vw,44px);box-shadow:0 30px 80px rgba(0,0,0,.4)">
+      <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+        <div style="text-align:center;padding:50px 10px;animation:popIn .5s cubic-bezier(.2,.7,.2,1)">
+          <div style="display:grid;place-items:center;width:80px;height:80px;border-radius:50%;margin:0 auto 24px;background:rgba(78,245,203,.12);border:1px solid rgba(78,245,203,.3);font-size:38px">✓</div>
+          <h3 style="font-family:'Space Grotesk';font-weight:700;font-size:26px;margin-bottom:12px">Message sent!</h3>
+          <p style="font-size:16px;color:#9aa6b6;line-height:1.6;max-width:340px;margin:0 auto 26px">Thanks for reaching out, {{ sentName }}. I'll get back to you at the email you provided shortly.</p>
+          <button onClick="{{ reset }}" style="padding:12px 24px;border-radius:11px;font-weight:600;font-size:14px;cursor:pointer;color:#4ef5cb;background:rgba(78,245,203,.1);border:1px solid rgba(78,245,203,.3)">Send another</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+        <div>
+          <h2 style="font-family:'Space Grotesk';font-weight:700;font-size:24px;margin-bottom:6px">Send a message</h2>
+          <p style="font-size:14px;color:#7e8a9a;margin-bottom:28px">Fill in the form and I'll be in touch.</p>
+          <div style="display:flex;flex-direction:column;gap:18px">
+            <div>
+              <label style="display:block;font-family:'JetBrains Mono';font-size:12px;color:#9aa6b6;margin-bottom:8px">YOUR NAME</label>
+              <input value="{{ name }}" onInput="{{ onName }}" placeholder="Jane Doe" style="width:100%;padding:14px 16px;border-radius:11px;font-size:15px;color:#e8eef5;background:rgba(255,255,255,.04);border:1px solid {{ nameBorder }};outline:none;transition:border .2s">
+              <sc-if value="{{ nameErr }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:#ff7a7a;margin-top:7px;font-family:'JetBrains Mono'">{{ nameErr }}</div></sc-if>
+            </div>
+            <div>
+              <label style="display:block;font-family:'JetBrains Mono';font-size:12px;color:#9aa6b6;margin-bottom:8px">EMAIL ADDRESS</label>
+              <input value="{{ email }}" onInput="{{ onEmail }}" placeholder="jane@company.com" style="width:100%;padding:14px 16px;border-radius:11px;font-size:15px;color:#e8eef5;background:rgba(255,255,255,.04);border:1px solid {{ emailBorder }};outline:none;transition:border .2s">
+              <sc-if value="{{ emailErr }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:#ff7a7a;margin-top:7px;font-family:'JetBrains Mono'">{{ emailErr }}</div></sc-if>
+            </div>
+            <div>
+              <label style="display:block;font-family:'JetBrains Mono';font-size:12px;color:#9aa6b6;margin-bottom:8px">MESSAGE</label>
+              <textarea value="{{ message }}" onInput="{{ onMessage }}" placeholder="Tell me about the role or project..." rows="5" style="width:100%;padding:14px 16px;border-radius:11px;font-size:15px;color:#e8eef5;background:rgba(255,255,255,.04);border:1px solid {{ messageBorder }};outline:none;resize:vertical;transition:border .2s;line-height:1.5"></textarea>
+              <sc-if value="{{ messageErr }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:#ff7a7a;margin-top:7px;font-family:'JetBrains Mono'">{{ messageErr }}</div></sc-if>
+            </div>
+            <button onClick="{{ submit }}" style="margin-top:6px;padding:15px;border-radius:11px;font-weight:600;font-size:15px;cursor:pointer;color:#06121a;background:linear-gradient(135deg,#4ef5cb,#3ad9ff);border:none;box-shadow:0 8px 30px rgba(78,245,203,.25)" style-hover="transform:translateY(-2px)">Send message →</button>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </section>
+
+  <footer style="position:relative;z-index:1;border-top:1px solid rgba(255,255,255,.06);padding:40px clamp(20px,5vw,64px)">
+    <div style="max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px">
+      <div style="font-family:'JetBrains Mono';font-size:13px;color:#6b7787">© 2026 Muhammad Abubakar · Swabi, Pakistan</div>
+      <div style="display:flex;gap:20px;font-family:'JetBrains Mono';font-size:13px;color:#8a97a8">
+        <a href="https://github.com/ABUBAKAR755" target="_blank" style-hover="color:#4ef5cb">GitHub</a>
+        <a href="https://www.linkedin.com/in/abubakar755/" target="_blank" style-hover="color:#4ef5cb">LinkedIn</a>
+        <a href="{{ mailto }}" style-hover="color:#4ef5cb">Email</a>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    this.rootRef = React.createRef();
+    this.state = { name:'', email:'', message:'', errors:{}, sent:false, sentName:'' };
+  }
+  validate(){
+    const e = {};
+    if(!this.state.name.trim()) e.name = 'Please enter your name';
+    if(!this.state.email.trim()) e.email = 'Please enter your email';
+    else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.state.email)) e.email = 'That email looks invalid';
+    if(!this.state.message.trim()) e.message = 'Please write a short message';
+    else if(this.state.message.trim().length < 10) e.message = 'A little more detail, please';
+    return e;
+  }
+  renderVals(){
+    const err = this.state.errors;
+    const bd = (field) => err[field] ? '#ff7a7a' : 'rgba(255,255,255,.1)';
+    return {
+      rootRef: this.rootRef,
+      mailto: 'mailto:'+['m.abubaakar755','gmail.com'].join('@'),
+      name: this.state.name,
+      email: this.state.email,
+      message: this.state.message,
+      onName: (e)=>this.setState({name:e.target.value, errors:{...this.state.errors, name:undefined}}),
+      onEmail: (e)=>this.setState({email:e.target.value, errors:{...this.state.errors, email:undefined}}),
+      onMessage: (e)=>this.setState({message:e.target.value, errors:{...this.state.errors, message:undefined}}),
+      nameErr: err.name, emailErr: err.email, messageErr: err.message,
+      nameBorder: bd('name'), emailBorder: bd('email'), messageBorder: bd('message'),
+      sent: this.state.sent,
+      notSent: !this.state.sent,
+      sentName: this.state.sentName || 'there',
+      submit: ()=>{
+        const e = this.validate();
+        if(Object.keys(e).length){ this.setState({errors:e}); return; }
+        this.setState({sent:true, sentName:this.state.name.trim().split(' ')[0]});
+      },
+      reset: ()=>this.setState({name:'',email:'',message:'',errors:{},sent:false,sentName:''}),
+      contacts: [
+        {icon:'✉️', label:'EMAIL', value:['m.abubaakar755','gmail.com'].join('@'), href:'mailto:'+['m.abubaakar755','gmail.com'].join('@')},
+        {icon:'📞', label:'PHONE', value:'+92 340 5058254', href:'tel:+923405058254'},
+        {icon:'💼', label:'LINKEDIN', value:'in/abubakar755', href:'https://www.linkedin.com/in/abubakar755/'},
+        {icon:'💻', label:'GITHUB', value:'ABUBAKAR755', href:'https://github.com/ABUBAKAR755'},
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>
